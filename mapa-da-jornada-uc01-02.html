@@ -56,11 +56,11 @@ table{width:100%;border-collapse:collapse}td,th{border-bottom:1px solid #d7e4f0;
 .mapa-linha .pos{flex:0 0 auto;width:30px;height:30px;border-radius:50%;background:var(--azul2);color:#fff;font-weight:800;display:flex;align-items:center;justify-content:center;font-size:.92rem}
 .mapa-linha .horas{margin-left:auto;color:#456;font-size:.9rem;white-space:nowrap}
 .mapa-linha .foto-mini{width:60px;height:34px;object-fit:cover;border-radius:8px;flex:0 0 auto}
-.escolha-uc{display:grid;grid-template-columns:44px 1fr;grid-template-rows:auto auto;column-gap:7px;row-gap:7px;width:100%;text-align:left;background:#f6fbff;color:var(--texto);border:2px solid #b9cfe2;border-radius:14px;padding:10px;margin:8px 0;cursor:pointer;box-shadow:0 1px 5px rgba(0,40,80,.08)}
+.escolha-uc{display:grid;grid-template-columns:1fr;grid-template-rows:auto auto;column-gap:7px;row-gap:7px;width:100%;text-align:left;background:#f6fbff;color:var(--texto);border:2px solid #b9cfe2;border-radius:14px;padding:10px;margin:8px 0;cursor:pointer;box-shadow:0 1px 5px rgba(0,40,80,.08)}
 .escolha-uc .num{grid-column:1;grid-row:1/3;display:flex;align-items:center;justify-content:center;background:var(--azul);color:#fff;font-weight:900;font-size:1.55rem;line-height:1;border-radius:10px}
-.escolha-uc .foto-wrap{grid-column:2;grid-row:1;position:relative;display:block}
+.escolha-uc .foto-wrap{grid-column:1;grid-row:1;position:relative;display:block}
 .escolha-uc .foto{width:100%;aspect-ratio:16/9;object-fit:cover;border-radius:10px;display:block}
-.escolha-uc .info{grid-column:2;grid-row:2;min-width:0;font-size:.95rem;font-weight:600;line-height:1.22;text-wrap:balance}
+.escolha-uc .info{grid-column:1;grid-row:2;min-width:0;font-size:.95rem;font-weight:600;line-height:1.22;text-wrap:balance}
 .escolha-uc .info strong{color:var(--azul)}
 .escolha-uc .info .horas{color:#456;font-size:.88rem}
 .escolha-uc .medalha{position:absolute;top:8px;right:8px;display:none;align-items:center;font-weight:900;font-size:1.12rem;border-radius:999px;padding:5px 13px;box-shadow:0 2px 7px rgba(0,0,0,.35);border:2px solid #b9cfe2;background:#e3edf7;color:#456}
@@ -809,13 +809,13 @@ function telaOrdenar(opcoes){
   const acertos=contarAcertos();
   const rolagemAntes=window.scrollY;
   app.innerHTML=`<section class="card compacto"><h2>🧩 Atividade 1 — Monte a ordem da jornada</h2>
-  <p><strong>${esc(estado.aluno.split(" ")[0])}</strong>, os cartões das 12 UCs estão <strong>embaralhados</strong>. Coloque cada um no seu lugar, na <strong>ordem em que elas aparecem no curso</strong> (da UC01 até a UC12).</p>
+  <p><strong>${esc(estado.aluno.split(" ")[0])}</strong>, os cartões das 12 UCs estão <strong>embaralhados</strong>. Coloque cada um no seu lugar, na <strong>ordem em que elas aparecem no curso</strong>, do começo ao fim.</p>
   <div class="dica">👆 <strong>Como mover um cartão:</strong> toque em um cartão para selecionar (ele fica laranja) e depois toque em outro cartão para <strong>trocar os dois de lugar</strong>. Você também pode usar as setinhas <strong>↑ ↓</strong> de cada cartão. No computador, dá para arrastar com o mouse.</div>
   <div id="listaOrdem">
-  ${estado.ordem.map((id,i)=>{ const u=ucPorId(id); return `<div class="cartao-uc${u.obs?" pratica":""}${selecionadoPos===i?" selecionado":""}" data-pos="${i}" draggable="true">
+  ${estado.ordem.map((id,i)=>{ const u=ucPorId(id); return `<div class="cartao-uc${selecionadoPos===i?" selecionado":""}" data-pos="${i}" draggable="true">
     <div class="num">${i+1}</div>
-    <div class="foto-wrap"><img class="foto" src="${UC_IMG[u.id]||""}" alt="Foto ilustrativa da ${u.id}"></div>
-    <div class="info"><b>${u.id} — ${esc(u.nome)}</b>${u.obs?`<span>É a prática na empresa, na reta final do curso</span><br>`:""}<span class="horas">${horasTxt(u)}</span></div>
+    <div class="foto-wrap"><img class="foto" src="${UC_IMG[u.id]||""}" alt="Foto ilustrativa: ${esc(u.nome)}"></div>
+    <div class="info"><b>${esc(u.nome)}</b></div>
     <div class="setas"><button type="button" data-sobe="${i}" aria-label="Subir">↑</button><button type="button" data-desce="${i}" aria-label="Descer">↓</button></div>
   </div>`;}).join("")}
   </div>
@@ -898,11 +898,11 @@ function telaPrioridades(opcoes){
   <h3>👇 Toque nas UCs para montar o seu pódio</h3>
   <p>Repare na <strong>foto de cada cartão</strong>: ela mostra um gostinho do que você vai viver naquela UC. Vai ser difícil escolher só 3! Toque na UC que é a sua <strong>1ª</strong> mais importante, depois na <strong>2ª</strong> e depois na <strong>3ª</strong>. Para desfazer, toque de novo em uma UC já escolhida.</p>
   <div id="listaEscolha">
-  ${UCS.map(u=>{ const idx=esc3.indexOf(u.id); return `<button type="button" class="escolha-uc${idx>=0?" p"+(idx+1):""}" data-escolha="${u.id}"><span class="num">${u.id.slice(2)}</span><span class="foto-wrap"><img class="foto" src="${UC_IMG[u.id]||""}" alt="Foto ilustrativa da ${u.id}"><span class="medalha">${idx===0?"🥇 1º":idx===1?"🥈 2º":idx===2?"🥉 3º":""}</span></span><span class="info"><strong>${u.id}</strong> — ${esc(u.nome)} <span class="horas">(${horasTxt(u)})</span></span></button>`;}).join("")}
+  ${UCS.map(u=>{ const idx=esc3.indexOf(u.id); return `<button type="button" class="escolha-uc${idx>=0?" p"+(idx+1):""}" data-escolha="${u.id}"><span class="foto-wrap"><img class="foto" src="${UC_IMG[u.id]||""}" alt="Foto ilustrativa: ${esc(u.nome)}"><span class="medalha">${idx===0?"🥇 1º":idx===1?"🥈 2º":idx===2?"🥉 3º":""}</span></span><span class="info"><strong>${esc(u.nome)}</strong></span></button>`;}).join("")}
   </div>
   <div id="blocosMotivos">
   ${esc3.map((id,idx)=>{ const u=ucPorId(id); const m=estado.motivos[id]||{opcao:"",texto:""}; return `<div class="motivo-bloco">
-    <p style="margin-top:0"><strong>${idx+1}ª mais importante: ${u.id} — ${esc(u.nome)}</strong></p>
+    <p style="margin-top:0"><strong>${idx+1}ª mais importante: ${esc(u.nome)}</strong></p>
     <label for="motivo-${id}">Por que essa UC é importante para você?</label>
     <select id="motivo-${id}" data-motivo="${id}">
       <option value="">— Escolha o motivo principal —</option>
@@ -930,8 +930,8 @@ function telaPrioridades(opcoes){
     if(estado.prioridades.length!==3){ erro.textContent="Faltou escolher as 3 UCs do seu pódio. Você escolheu "+estado.prioridades.length+" de 3."; window.scrollTo(0,0); return; }
     for(const id of estado.prioridades){
       const m=estado.motivos[id]||{opcao:"",texto:""};
-      if(!m.opcao){ erro.textContent="Escolha o motivo principal da "+id+" para continuar."; return; }
-      if(m.opcao==="outro" && !(m.texto||"").trim()){ erro.textContent="Na "+id+" você escolheu \"Outro motivo\" — escreva o motivo com as suas palavras na caixinha dela."; return; }
+      if(!m.opcao){ erro.textContent="Escolha o motivo principal da UC "+ucPorId(id).nome+" para continuar."; return; }
+      if(m.opcao==="outro" && !(m.texto||"").trim()){ erro.textContent="Na UC "+ucPorId(id).nome+" você escolheu \"Outro motivo\" — escreva o motivo com as suas palavras na caixinha dela."; return; }
     }
     estado.etapa="final";
     estado.dataConclusao=new Date().toLocaleDateString("pt-BR");
